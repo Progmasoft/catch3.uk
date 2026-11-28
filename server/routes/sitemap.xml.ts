@@ -2,30 +2,29 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { docPath } from "../../app/utils/docs";
-import { localePrefixes, localeTags, sitePages, siteUrl } from "../../app/utils/site";
+import { localePrefixes, sitePages, siteUrl } from "../../app/utils/site";
 import docPages from "../../content/docs/pages.json";
 
-/** The address of a page in a language: English has no prefix, and the home page no slash. */
+/**
+ * The address of a page in a language, as its canonical link writes it: English has no prefix, and no address but
+ * the home page ends with a slash.
+ */
 function address(prefix: (typeof localePrefixes)[number], page: string) {
-  return siteUrl + (prefix && page === "/" ? prefix : prefix + page);
+  const path = prefix && page === "/" ? prefix : prefix + page;
+  return siteUrl + (path.length > 1 ? path.replace(/\/$/, "") : path);
 }
 
-/** Every page, the documents among them, each with its address in every language. */
+/**
+ * Every page, the documents among them, in every language. The other languages of a page are named by its own
+ * hreflang links, so the sitemap stays a plain urlset, which browsers show as XML.
+ */
 export default defineEventHandler((event) => {
   const entries = [...sitePages, ...docPages.map(docPath)].flatMap((page) =>
-    localePrefixes.map((prefix) => {
-      const alternates = localePrefixes
-        .map(
-          (other) =>
-            `    <xhtml:link rel="alternate" hreflang="${localeTags[other]}" href="${address(other, page)}"/>`,
-        )
-        .join("\n");
-      return `  <url>\n    <loc>${address(prefix, page)}</loc>\n${alternates}\n  </url>`;
-    }),
+    localePrefixes.map((prefix) => `  <url>\n    <loc>${address(prefix, page)}</loc>\n  </url>`),
   );
   setHeader(event, "content-type", "application/xml; charset=utf-8");
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join("\n")}
 </urlset>
 `;
