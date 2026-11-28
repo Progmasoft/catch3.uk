@@ -24,9 +24,12 @@ notes of a release open at https://catch3.uk/releases/#v<version>.
   coverage and gcov).
 - Property tests: values from a reproducible seed, a predicate checked over many trials, and a failing input shrunk
   to a smaller counterexample.
+- Assertions beside Catch2's: `CHECK_EQ`, `REQUIRE_NE` and the other comparisons, which show both values, and death
+  tests (`CATCH3_CHECK_DEATH`, `CATCH3_CHECK_EXIT`), which run a statement in a child process.
 - Mocks of virtual interfaces and of free functions behind a seam, checking call counts, arguments and order.
 - Text snapshots in files the test chooses, and a public result model with a deterministic JUnit XML writer.
-- Builds: Bazel is the main build; CMake, Meson, Xmake and Premake project files are kept beside it. An installed
+- Builds: Bazel is the main build; CMake, Meson and Xmake project files are kept beside it, and the Premake build is
+  deprecated (not tested, no new APIs). An installed
   Catch3 is found with `find_package(Catch3 CONFIG REQUIRED)` and linked as `Catch3::Catch3` or
   `Catch3::Catch3WithMain`; headers are included as `<Progmasoft/Catch3/...>`.
 - The `catch3` command reads test results and reports them, imports the results of other frameworks and runs test

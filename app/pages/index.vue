@@ -34,7 +34,7 @@ useHead(() => ({
 }));
 
 const features = ["authoring", "runner", "history", "properties", "mocks", "snapshots"] as const;
-const builds = ["Bazel", "CMake", "Meson", "Xmake", "Premake"];
+const builds = ["Bazel", "CMake", "Meson", "Xmake"];
 </script>
 
 <template>
