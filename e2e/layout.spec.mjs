@@ -70,6 +70,12 @@ function smallControls(page) {
 
 test("the sitemap lists the pages", () => {
   expect(pages.length).toBeGreaterThan(8);
+  // A plain urlset of canonical addresses: browsers show it as XML, and no address but the home page ends with /.
+  expect(sitemap).not.toContain("xhtml");
+  const addresses = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1]);
+  expect(
+    addresses.filter((address) => address !== "https://catch3.uk/" && address.endsWith("/")),
+  ).toEqual([]);
 });
 
 for (const path of pages) {
